@@ -1,1 +1,21 @@
-{"name":"Pulse Workout","short_name":"Pulse","start_url":"./","display":"standalone","background_color":"#090b0f","theme_color":"#090b0f"}
+{
+  "short_name": "Pulse",
+  "name": "Pulse Workout App",
+  "description": "Deine persönliche Workout und Fitness App",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://via.placeholder.com/512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "display": "standalone"
+}
