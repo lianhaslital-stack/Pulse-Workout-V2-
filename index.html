@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0f">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>Pulse Workout</title>
+</head>
+<body>
+<header class="topbar"><div><b class="brand">PULSE</b><div class="sub">Dein Workout. Deine Regeln.</div></div><button id="settingsBtn" class="icon">⚙️</button></header>
+
+<main>
+<section id="home" class="view active">
+  <div class="hero"><div><p class="eyebrow">WORKOUTS</p><h1>Trainiere<br><span>deinen Weg.</span></h1><p class="muted">Eine reine Workout-App für deine Übungen, Zeiten, Wiederholungen, Pausen und Playlists.</p></div><button id="newBtn" class="primary big">＋ Neues Workout</button></div>
+  <div class="head"><h2>Meine Workouts</h2><span id="count" class="pill">0</span></div>
+  <div id="workouts" class="grid"></div>
+  <div class="head library-head"><h2>Übungsbibliothek</h2><button id="libraryBtn" class="link">Alle Übungen →</button></div>
+  <div id="chips" class="chips"></div>
+</section>
+
+<section id="builder" class="view">
+  <div class="pagehead"><button class="back icon" data-go="home">←</button><div><p class="eyebrow">WORKOUT</p><h2 id="builderTitle">Neues Workout</h2></div><button id="saveBtn" class="primary">Speichern</button></div>
+  <label class="label">Name</label><input id="name" class="input" placeholder="z. B. Full Body">
+  <div class="spotifyBox"><label class="label">🎵 Musik</label><input id="musicFiles" type="file" class="input" accept="audio/*" multiple><p class="muted tiny">Wähle mehrere Musikdateien aus. Sie laufen automatisch nacheinander während des Workouts. Bei Signaltönen wird die Musik kurz leiser und danach sanft wieder lauter.</p><div id="musicName" class="muted tiny">Keine Musik ausgewählt</div><button id="musicToggle" class="secondary">▶ Musik starten</button></div>
+  <div class="head compact"><h2>Übungen</h2><button id="addBtn" class="secondary">＋ Übung</button></div>
+  <div id="items"></div><div id="empty" class="empty">Noch keine Übungen. Füge deine erste Übung hinzu.</div>
+  <div class="summary"><b>Übungen <span id="sumN">0</span></b><span>Training <b id="sumWork">0:00</b></span><span>Pausen <b id="sumRest">0:00</b></span><span>Gesamt <b id="sumTotal">0:00</b></span></div>
+  <button id="startBuilder" class="primary full">▶ Workout starten</button>
+</section>
+
+<section id="library" class="view">
+  <div class="pagehead"><button class="back icon" data-go="home">←</button><div><p class="eyebrow">BIBLIOTHEK</p><h2>Übungen</h2></div></div>
+  <input id="search" class="input" placeholder="🔎 Übung suchen">
+  <div id="libraryList" class="library"></div>
+</section>
+
+<section id="settings" class="view">
+  <div class="pagehead"><button class="back icon" data-go="home">←</button><div><p class="eyebrow">APP</p><h2>Einstellungen</h2></div></div>
+  <div class="card"><h3>🔊 Signaltöne</h3><label class="row">Countdown 3–2–1 <input id="countdown" type="checkbox" checked></label><label class="row">Signalton <input id="sound" type="checkbox" checked></label></div>
+  <div class="card"><h3>💾 Daten</h3><p class="muted">Workouts bleiben lokal auf diesem Gerät.</p><button id="clear" class="danger">Alle Workouts löschen</button></div>
+</section>
+
+<section id="player" class="view player">
+  <div class="playerTop"><button id="exit" class="icon">✕</button><span id="pCount">1 / 1</span><button id="restart" class="icon">↻</button></div>
+  <div class="playerBody">
+    <p id="phase" class="eyebrow">ÜBUNG</p><h1 id="pName">—</h1><div id="timer" class="timer">00:30</div><div id="reps" class="reps"></div>
+    <div class="track"><div id="bar"></div></div><div id="next" class="next">Als Nächstes: —</div>
+    <div class="controls"><button id="skip" class="secondary">⏭ Überspringen</button><button id="doneReps" class="primary done">✓ Übung fertig</button><button id="pause" class="primary circle">Ⅱ</button></div>
+    <div class="music card"><h3>🎵 Musik</h3><input id="musicFilesPlayer" type="file" class="input" accept="audio/*" multiple><button id="musicTogglePlayer" class="primary full">▶ Musik starten</button><p id="musicNamePlayer" class="muted tiny">Wähle deine Songs für dieses Training.</p><p class="muted tiny">Die Musik wird bei Übergängen automatisch kurz abgesenkt.</p></div>
+  </div>
+</section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
